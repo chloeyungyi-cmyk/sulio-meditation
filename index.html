@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Last Day — A Guided Meditation · Sulio</title>
+
+<!-- ════════════════════════════════════════════════════════════
+     HOW TO ADD YOUR AUDIO  ▸  只需改一個地方
+     往下找到  const AUDIO_SRC = "..."  那一行，
+     把你的 mp3 公開網址貼進引號裡，存檔即可。
+     ⚠ 網址必須是「直接指向 .mp3 檔案」的連結
+       （結尾通常是 .mp3）。不要用 Google Drive / Dropbox
+       的分享頁連結 —— 手機常常無法串流播放。
+     ════════════════════════════════════════════════════════════ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* ── Sulio cream / ink palette ── */
+  --cream:    #EFEAE0;   /* base surface */
+  --cream-2:  #E7E1D5;   /* recessed surface */
+  --hi:       #FBF8F2;   /* neumorphic highlight (top-left) */
+  --sha:      #CFC8B8;   /* neumorphic shadow (bottom-right) */
+  --ink:      #20201C;   /* primary text */
+  --ink-mid:  #6E6A5E;   /* secondary text */
+  --ink-soft: #9A9588;   /* faint text / line numbers */
+  --rule:     #D8D1C2;   /* dividers */
+  --accent:   #9C7A4D;   /* muted brass — used with extreme restraint */
+  --glow:     rgba(156,122,77,0.16);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Sora',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:max(2rem,env(safe-area-inset-top)) 1.5rem max(2rem,env(safe-area-inset-bottom));
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── faint line-number column motif (Sulio signature), decorative ── */
+.frame{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.eyebrow{
+  font-size:.66rem;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  font-weight:400;
+  margin-bottom:2.4rem;
+  padding-left:.42em;
+}
+
+/* ── breathing orb : the signature element ── */
+.breath{
+  position:relative;
+  width:188px;
+  height:188px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:2.6rem;
+}
+.breath__ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 38% 34%, var(--hi), transparent 60%),
+    var(--cream);
+  box-shadow:
+    -10px -10px 26px var(--hi),
+    12px 14px 30px var(--sha),
+    inset 0 0 0 1px rgba(255,255,255,0.25);
+  animation:breathe 11s ease-in-out infinite;
+}
+.breath__halo{
+  position:absolute;
+  inset:-26px;
+  border-radius:50%;
+  background:radial-gradient(circle, var(--glow), transparent 68%);
+  animation:halo 11s ease-in-out infinite;
+}
+.breath__core{
+  position:relative;
+  z-index:2;
+  font-family:'Fraunces',Georgia,serif;
+  font-size:.8rem;
+  font-style:italic;
+  letter-spacing:.04em;
+  color:var(--ink-mid);
+  animation:breatheText 11s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(.82)}
+  45%   {transform:scale(1.06)}
+  55%   {transform:scale(1.06)}
+}
+@keyframes halo{
+  0%,100%{opacity:.35;transform:scale(.85)}
+  50%    {opacity:.9; transform:scale(1.08)}
+}
+@keyframes breatheText{
+  0%,100%{opacity:.45}
+  50%    {opacity:.9}
+}
+
+h1{
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:300;
+  font-size:clamp(2.1rem,8vw,2.9rem);
+  line-height:1.12;
+  letter-spacing:-.01em;
+  margin-bottom:.7rem;
+}
+.subtitle{
+  font-size:.9rem;
+  color:var(--ink-mid);
+  font-weight:300;
+  letter-spacing:.01em;
+  max-width:30ch;
+  margin:0 auto 2.6rem;
+}
+
+/* ── preparation note ── */
+.prep{
+  width:100%;
+  background:var(--cream-2);
+  border-radius:18px;
+  box-shadow:
+    inset 2px 2px 6px var(--sha),
+    inset -2px -2px 6px var(--hi);
+  padding:1.3rem 1.5rem;
+  margin-bottom:2.4rem;
+  text-align:left;
+}
+.prep__title{
+  font-size:.62rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  font-weight:500;
+  margin-bottom:.9rem;
+}
+.prep ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.prep li{
+  font-size:.86rem;
+  color:var(--ink-mid);
+  display:flex;
+  gap:.7rem;
+  align-items:baseline;
+  line-height:1.5;
+}
+.prep li::before{
+  content:"";
+  flex:0 0 5px;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.6;
+  transform:translateY(-2px);
+}
+
+/* ── player ── */
+.player{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+
+.play-btn{
+  position:relative;
+  width:84px;height:84px;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  background:var(--cream);
+  box-shadow:
+    -7px -7px 16px var(--hi),
+    8px 9px 18px var(--sha);
+  display:flex;align-items:center;justify-content:center;
+  transition:box-shadow .25s ease, transform .25s ease;
+  color:var(--ink);
+  flex:0 0 auto;
+}
+.play-btn:active{
+  box-shadow:
+    inset 4px 4px 10px var(--sha),
+    inset -4px -4px 10px var(--hi);
+  transform:scale(.98);
+}
+.play-btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.play-btn svg{width:30px;height:30px;display:block}
+.play-btn .icon-pause{display:none}
+.play-btn.is-playing .icon-play{display:none}
+.play-btn.is-playing .icon-pause{display:block}
+
+/* progress */
+.progress{width:100%;display:flex;flex-direction:column;gap:.55rem}
+.track{
+  position:relative;
+  height:5px;
+  border-radius:99px;
+  background:var(--cream-2);
+  box-shadow:inset 1px 1px 3px var(--sha),inset -1px -1px 3px var(--hi);
+  cursor:pointer;
+}
+.track__fill{
+  position:absolute;left:0;top:0;height:100%;width:0%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),#B89366);
+  transition:width .15s linear;
+}
+.track__knob{
+  position:absolute;top:50%;left:0%;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--cream);
+  box-shadow:-2px -2px 4px var(--hi),2px 2px 5px var(--sha),inset 0 0 0 1px var(--accent);
+  transform:translate(-50%,-50%);
+  transition:left .15s linear;
+}
+.times{
+  display:flex;justify-content:space-between;
+  font-size:.72rem;color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;letter-spacing:.04em;
+}
+
+/* secondary controls */
+.controls{display:flex;align-items:center;gap:2rem}
+.ctl{
+  background:none;border:none;cursor:pointer;
+  color:var(--ink-mid);font-family:'Sora';font-size:.74rem;
+  font-weight:400;letter-spacing:.04em;
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  padding:.3rem;transition:color .2s ease;
+}
+.ctl:hover{color:var(--ink)}
+.ctl:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.ctl svg{width:20px;height:20px}
+.ctl span{font-variant-numeric:tabular-nums}
+
+/* hint / error line */
+.hint{
+  margin-top:2.2rem;
+  font-size:.74rem;
+  color:var(--ink-soft);
+  max-width:32ch;
+  line-height:1.6;
+  min-height:1em;
+}
+.hint a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule)}
+
+/* footer mark */
+.mark{
+  margin-top:3rem;
+  font-size:.62rem;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  font-weight:400;
+}
+.mark b{font-weight:500;color:var(--ink-mid)}
+
+/* gentle entrance */
+.frame > *{animation:rise .9s cubic-bezier(.22,.61,.36,1) backwards}
+.eyebrow{animation-delay:.05s}
+.breath{animation-delay:.15s}
+h1{animation-delay:.25s}
+.subtitle{animation-delay:.32s}
+.prep{animation-delay:.4s}
+.player{animation-delay:.48s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .breath__ring,.breath__halo,.breath__core{animation:none}
+  .breath__ring{transform:scale(.95)}
+  .frame > *{animation:none}
+}
+
+@media (max-width:380px){
+  .breath{width:158px;height:158px}
+  .controls{gap:1.4rem}
+}
+</style>
+</head>
+<body>
+<main class="frame">
+  <p class="eyebrow">A Guided Meditation</p>
+
+  <div class="breath" aria-hidden="true">
+    <div class="breath__halo"></div>
+    <div class="breath__ring"></div>
+    <div class="breath__core">breathe</div>
+  </div>
+
+  <h1>The Last Day</h1>
+  <p class="subtitle">A meditation on the life you have, and the time you have left to live it.</p>
+
+  <div class="prep">
+    <p class="prep__title">Before you begin</p>
+    <ul>
+      <li>Find somewhere you can lie down, undisturbed, for about thirty minutes.</li>
+      <li>Use headphones, and let the volume sit low and close.</li>
+      <li>Keep a notebook and pen within reach — for the very end.</li>
+      <li>If you're in a fragile place emotionally, come back when you're ready.</li>
+    </ul>
+  </div>
+
+  <div class="player">
+    <button class="play-btn" id="playBtn" aria-label="Play meditation">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .79.87 1.27 1.54.84l10.78-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h3.2v16H7zM13.8 4H17v16h-3.2z"/></svg>
+    </button>
+
+    <div class="progress">
+      <div class="track" id="track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="track__fill" id="fill"></div>
+        <div class="track__knob" id="knob"></div>
+      </div>
+      <div class="times">
+        <span id="cur">0:00</span>
+        <span id="dur">—:—</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctl" id="back" aria-label="Rewind 15 seconds">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 7 8l4 4"/><path d="M7 8h7a5 5 0 1 1 0 10h-2"/></svg>
+        <span>15</span>
+      </button>
+      <button class="ctl" id="fwd" aria-label="Forward 15 seconds">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l4 4-4 4"/><path d="M17 8H10a5 5 0 1 0 0 10h2"/></svg>
+        <span>15</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="hint" id="hint"></p>
+
+  <p class="mark">Presented by <b>Sulio</b></p>
+
+  <audio id="audio" preload="metadata" playsinline></audio>
+</main>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   ▸▸▸  貼上你的音檔網址 ◂◂◂
+   把下面引號裡的內容換成你的 mp3 公開網址。
+   必須是直接指向 .mp3 的連結（不是 Google Drive 分享頁）。
+   ════════════════════════════════════════════════════════════ */
+const AUDIO_SRC = "https://raw.githubusercontent.com/chloeyungyi-cmyk/sulio-meditation/main/the-last-day.mp3";
+
+
+/* ── 以下不需要修改 ───────────────────────────────────────── */
+const audio  = document.getElementById('audio');
+const playBtn= document.getElementById('playBtn');
+const track  = document.getElementById('track');
+const fill   = document.getElementById('fill');
+const knob   = document.getElementById('knob');
+const curEl  = document.getElementById('cur');
+const durEl  = document.getElementById('dur');
+const back   = document.getElementById('back');
+const fwd    = document.getElementById('fwd');
+const hint   = document.getElementById('hint');
+
+const fmt = s => {
+  if(!isFinite(s)) return '—:—';
+  const m = Math.floor(s/60), x = Math.floor(s%60);
+  return m + ':' + String(x).padStart(2,'0');
+};
+
+/* set source / handle missing url */
+if(!AUDIO_SRC || AUDIO_SRC === "PASTE_YOUR_MP3_URL_HERE"){
+  hint.innerHTML = "No audio is linked yet. Open this file and paste your mp3 URL into the <em>AUDIO_SRC</em> line near the bottom.";
+  playBtn.disabled = true;
+  playBtn.style.opacity = .4;
+  playBtn.style.cursor = 'not-allowed';
+}else{
+  audio.src = AUDIO_SRC;
+}
+
+audio.addEventListener('loadedmetadata', ()=>{ durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('error', ()=>{
+  if(AUDIO_SRC && AUDIO_SRC !== "PASTE_YOUR_MP3_URL_HERE"){
+    hint.textContent = "The audio couldn't load. Check that the URL points directly to an .mp3 file and is publicly accessible.";
+  }
+});
+
+const setPlaying = on=>{
+  playBtn.classList.toggle('is-playing', on);
+  playBtn.setAttribute('aria-label', on ? 'Pause meditation' : 'Play meditation');
+};
+
+playBtn.addEventListener('click', ()=>{
+  if(audio.paused){ audio.play().catch(()=>{}); }
+  else{ audio.pause(); }
+});
+audio.addEventListener('play',  ()=>setPlaying(true));
+audio.addEventListener('pause', ()=>setPlaying(false));
+
+audio.addEventListener('timeupdate', ()=>{
+  const p = audio.duration ? (audio.currentTime/audio.duration)*100 : 0;
+  fill.style.width = p + '%';
+  knob.style.left  = p + '%';
+  curEl.textContent = fmt(audio.currentTime);
+  track.setAttribute('aria-valuenow', Math.round(p));
+});
+audio.addEventListener('ended', ()=>setPlaying(false));
+
+/* seek by click / drag */
+const seekTo = clientX=>{
+  const r = track.getBoundingClientRect();
+  const ratio = Math.min(1, Math.max(0, (clientX - r.left)/r.width));
+  if(audio.duration) audio.currentTime = ratio * audio.duration;
+};
+let dragging=false;
+track.addEventListener('pointerdown', e=>{ dragging=true; track.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+track.addEventListener('pointermove', e=>{ if(dragging) seekTo(e.clientX); });
+track.addEventListener('pointerup',   ()=>{ dragging=false; });
+track.addEventListener('keydown', e=>{
+  if(!audio.duration) return;
+  if(e.key==='ArrowRight'){ audio.currentTime = Math.min(audio.duration, audio.currentTime+5); e.preventDefault(); }
+  if(e.key==='ArrowLeft'){  audio.currentTime = Math.max(0, audio.currentTime-5); e.preventDefault(); }
+});
+
+back.addEventListener('click', ()=>{ audio.currentTime = Math.max(0, audio.currentTime-15); });
+fwd .addEventListener('click', ()=>{ audio.currentTime = Math.min(audio.duration||0, audio.currentTime+15); });
+
+/* keep screen awake during playback where supported */
+let wakeLock=null;
+async function requestWake(){
+  try{ if('wakeLock' in navigator){ wakeLock = await navigator.wakeLock.request('screen'); } }catch(e){}
+}
+audio.addEventListener('play', requestWake);
+audio.addEventListener('pause', ()=>{ if(wakeLock){ wakeLock.release(); wakeLock=null; } });
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && !audio.paused) requestWake(); });
+</script>
+</body>
+</html>
